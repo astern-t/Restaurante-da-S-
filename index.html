@@ -1,0 +1,1452 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Restaurante da Sé - Traditional Portuguese Restaurant near Lisbon Cathedral | Authentic Cuisine</title>
+    <meta name="description" content="Experience authentic Portuguese cuisine at Restaurante da Sé, located next to Lisbon Cathedral. Traditional recipes, fresh ingredients, elegant atmosphere. Book your table online.">
+    <meta name="keywords" content="traditional Portuguese restaurant Lisbon, restaurant near Lisbon Cathedral, Restaurante da Sé, authentic Portuguese food, Alfama dining">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --navy-blue: #1B2951;
+            --cream: #F5F2E8;
+            --gold: #D4A574;
+            --dark-gold: #B8935F;
+            --text-dark: #2C2C2C;
+            --text-light: #666;
+            --white: #FFFFFF;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            line-height: 1.6;
+            color: var(--text-dark);
+            background-color: var(--cream);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Navigation */
+        .navbar {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(27, 41, 81, 0.95);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            padding: 15px 0;
+            transition: all 0.3s ease;
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--cream);
+            text-decoration: none;
+        }
+
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+            align-items: center;
+        }
+
+        .nav-menu a {
+            color: var(--cream);
+            text-decoration: none;
+            font-weight: 400;
+            transition: color 0.3s ease;
+            font-size: 0.95rem;
+        }
+
+        .nav-menu a:hover {
+            color: var(--gold);
+        }
+
+        .language-switcher {
+            display: flex;
+            gap: 10px;
+            margin-left: 20px;
+        }
+
+        .lang-btn {
+            background: none;
+            border: 1px solid var(--gold);
+            color: var(--cream);
+            padding: 5px 10px;
+            border-radius: 3px;
+            cursor: pointer;
+            font-size: 0.8rem;
+            transition: all 0.3s ease;
+        }
+
+        .lang-btn.active,
+        .lang-btn:hover {
+            background: var(--gold);
+            color: var(--navy-blue);
+        }
+
+        .book-btn {
+            background: var(--gold);
+            color: var(--navy-blue) !important;
+            padding: 10px 25px;
+            border-radius: 25px;
+            font-weight: 600;
+            margin-left: 20px;
+        }
+
+        .book-btn:hover {
+            background: var(--dark-gold);
+            transform: translateY(-2px);
+        }
+
+        /* Mobile Menu */
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            color: var(--cream);
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        /* Hero Section */
+        .hero {
+            height: 100vh;
+            background: linear-gradient(rgba(27, 41, 81, 0.6), rgba(27, 41, 81, 0.6)),
+                        url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800"><rect fill="%23F5F2E8" width="1200" height="800"/><circle cx="300" cy="200" r="150" fill="%231B2951" opacity="0.1"/><circle cx="900" cy="600" r="200" fill="%23D4A574" opacity="0.15"/><rect x="200" y="400" width="800" height="200" rx="20" fill="%231B2951" opacity="0.05"/></svg>');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: var(--cream);
+        }
+
+        .hero-content h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 3.5rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .hero-content .subtitle {
+            font-size: 1.3rem;
+            margin-bottom: 40px;
+            font-weight: 300;
+            opacity: 0.9;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .cta-button {
+            background: var(--gold);
+            color: var(--navy-blue);
+            padding: 15px 35px;
+            border: none;
+            border-radius: 30px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        .cta-button:hover {
+            background: var(--dark-gold);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+        }
+
+        /* Page Sections */
+        .page {
+            display: none;
+            min-height: 100vh;
+            padding-top: 100px;
+        }
+
+        .page.active {
+            display: block;
+        }
+
+        .section {
+            padding: 80px 0;
+        }
+
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.8rem;
+            text-align: center;
+            margin-bottom: 20px;
+            color: var(--navy-blue);
+        }
+
+        .section-subtitle {
+            text-align: center;
+            font-size: 1.1rem;
+            color: var(--text-light);
+            margin-bottom: 60px;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* Homepage Styles */
+        .about-preview {
+            background: var(--white);
+            padding: 80px 0;
+        }
+
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .about-text {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            color: var(--text-light);
+        }
+
+        .about-text h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            color: var(--navy-blue);
+            margin-bottom: 20px;
+        }
+
+        .about-image {
+            height: 400px;
+            background: linear-gradient(135deg, var(--navy-blue), var(--gold));
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--cream);
+            font-size: 4rem;
+        }
+
+        .signature-dishes {
+            background: var(--cream);
+            padding: 80px 0;
+        }
+
+        .dishes-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+            margin-top: 50px;
+        }
+
+        .dish-card {
+            background: var(--white);
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease;
+        }
+
+        .dish-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .dish-image {
+            height: 250px;
+            background: linear-gradient(45deg, var(--navy-blue), var(--gold));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--cream);
+            font-size: 3rem;
+        }
+
+        .dish-content {
+            padding: 25px;
+        }
+
+        .dish-content h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.4rem;
+            color: var(--navy-blue);
+            margin-bottom: 10px;
+        }
+
+        .dish-content p {
+            color: var(--text-light);
+            line-height: 1.6;
+            margin-bottom: 15px;
+        }
+
+        .dish-price {
+            font-weight: 600;
+            color: var(--gold);
+            font-size: 1.1rem;
+        }
+
+        .reviews-section {
+            background: var(--white);
+            padding: 80px 0;
+        }
+
+        .reviews-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 50px;
+        }
+
+        .review-card {
+            background: var(--cream);
+            padding: 30px;
+            border-radius: 15px;
+            border-left: 4px solid var(--gold);
+        }
+
+        .review-text {
+            font-style: italic;
+            margin-bottom: 20px;
+            color: var(--text-light);
+            line-height: 1.6;
+        }
+
+        .review-author {
+            font-weight: 600;
+            color: var(--navy-blue);
+        }
+
+        .review-rating {
+            color: var(--gold);
+            margin-bottom: 15px;
+        }
+
+        /* Menu Page */
+        .menu-section {
+            margin-bottom: 60px;
+        }
+
+        .menu-section h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            color: var(--navy-blue);
+            margin-bottom: 30px;
+            text-align: center;
+        }
+
+        .menu-items {
+            display: grid;
+            gap: 25px;
+        }
+
+        .menu-item {
+            background: var(--white);
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+        }
+
+        .menu-item-info h4 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.2rem;
+            color: var(--navy-blue);
+            margin-bottom: 8px;
+        }
+
+        .menu-item-info p {
+            color: var(--text-light);
+            font-size: 0.95rem;
+            line-height: 1.5;
+        }
+
+        .menu-item-price {
+            font-weight: 600;
+            color: var(--gold);
+            font-size: 1.1rem;
+            margin-left: 20px;
+        }
+
+        /* Gallery Page */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-top: 50px;
+        }
+
+        .gallery-item {
+            height: 250px;
+            background: linear-gradient(135deg, var(--navy-blue), var(--gold));
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--cream);
+            font-size: 2.5rem;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .gallery-item:hover {
+            transform: scale(1.05);
+        }
+
+        .gallery-item::after {
+            content: attr(data-caption);
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: rgba(27, 41, 81, 0.8);
+            color: var(--cream);
+            padding: 10px;
+            font-size: 0.9rem;
+            transform: translateY(100%);
+            transition: transform 0.3s ease;
+        }
+
+        .gallery-item:hover::after {
+            transform: translateY(0);
+        }
+
+        /* Contact Page */
+        .contact-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            margin-top: 50px;
+        }
+
+        .reservation-form {
+            background: var(--white);
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: var(--navy-blue);
+            font-weight: 500;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            font-family: 'Montserrat', sans-serif;
+            transition: border-color 0.3s ease;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--gold);
+        }
+
+        .contact-info {
+            padding: 40px;
+        }
+
+        .contact-item {
+            margin-bottom: 30px;
+            display: flex;
+            align-items: flex-start;
+            gap: 15px;
+        }
+
+        .contact-icon {
+            width: 50px;
+            height: 50px;
+            background: var(--gold);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--navy-blue);
+            font-size: 1.2rem;
+            flex-shrink: 0;
+        }
+
+        .contact-details h4 {
+            color: var(--navy-blue);
+            margin-bottom: 5px;
+            font-family: 'Playfair Display', serif;
+        }
+
+        .map-placeholder {
+            background: var(--cream);
+            height: 300px;
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 2px solid var(--gold);
+            margin-top: 30px;
+        }
+
+        /* Footer */
+        .footer {
+            background: var(--navy-blue);
+            color: var(--cream);
+            padding: 50px 0 30px;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 30px;
+        }
+
+        .footer-section h3 {
+            font-family: 'Playfair Display', serif;
+            margin-bottom: 20px;
+            color: var(--gold);
+        }
+
+        .social-icons {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .social-icon {
+            width: 40px;
+            height: 40px;
+            background: var(--gold);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--navy-blue);
+            text-decoration: none;
+            transition: transform 0.3s ease;
+        }
+
+        .social-icon:hover {
+            transform: translateY(-3px);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid rgba(245, 242, 232, 0.2);
+            opacity: 0.8;
+        }
+
+        /* Language Content */
+        .lang-content {
+            display: none;
+        }
+
+        .lang-content.active {
+            display: block;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .mobile-menu-btn {
+                display: block;
+            }
+
+            .nav-menu {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background: var(--navy-blue);
+                flex-direction: column;
+                padding: 20px;
+                gap: 15px;
+            }
+
+            .nav-menu.active {
+                display: flex;
+            }
+
+            .hero-content h1 {
+                font-size: 2.5rem;
+            }
+
+            .hero-content .subtitle {
+                font-size: 1.1rem;
+            }
+
+            .about-content,
+            .contact-content {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+
+            .dishes-grid,
+            .reviews-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .section {
+                padding: 60px 0;
+            }
+
+            .section-title {
+                font-size: 2.2rem;
+            }
+        }
+
+        /* Smooth scrolling */
+        html {
+            scroll-behavior: smooth;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="#" class="logo" onclick="showPage('home')">Restaurante da Sé</a>
+            <button class="mobile-menu-btn" onclick="toggleMobileMenu()">☰</button>
+            <ul class="nav-menu" id="navMenu">
+                <li><a href="#" onclick="showPage('home')"><span class="lang-content active" data-lang="en">Home</span><span class="lang-content" data-lang="pt">Início</span></a></li>
+                <li><a href="#" onclick="showPage('menu')"><span class="lang-content active" data-lang="en">Menu</span><span class="lang-content" data-lang="pt">Menu</span></a></li>
+                <li><a href="#" onclick="showPage('gallery')"><span class="lang-content active" data-lang="en">Gallery</span><span class="lang-content" data-lang="pt">Galeria</span></a></li>
+                <li><a href="#" onclick="showPage('about')"><span class="lang-content active" data-lang="en">About</span><span class="lang-content" data-lang="pt">Sobre Nós</span></a></li>
+                <li><a href="#" onclick="showPage('contact')"><span class="lang-content active" data-lang="en">Contact</span><span class="lang-content" data-lang="pt">Contacto</span></a></li>
+                <li class="language-switcher">
+                    <button class="lang-btn active" onclick="switchLanguage('en')">EN</button>
+                    <button class="lang-btn" onclick="switchLanguage('pt')">PT</button>
+                </li>
+                <li><a href="#" class="book-btn" onclick="showPage('contact')"><span class="lang-content active" data-lang="en">Book a Table</span><span class="lang-content" data-lang="pt">Reservar Mesa</span></a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Homepage -->
+    <div id="home" class="page active">
+        <!-- Hero Section -->
+        <section class="hero">
+            <div class="hero-content">
+                <h1>
+                    <span class="lang-content active" data-lang="en">A Taste of Tradition, in the Heart of Lisbon</span>
+                    <span class="lang-content" data-lang="pt">Um Sabor de Tradição, no Coração de Lisboa</span>
+                </h1>
+                <p class="subtitle">
+                    <span class="lang-content active" data-lang="en">Experience authentic Portuguese cuisine with a modern touch, right beside the historic Sé de Lisboa</span>
+                    <span class="lang-content" data-lang="pt">Experimente a autêntica cozinha portuguesa com um toque moderno, mesmo ao lado da histórica Sé de Lisboa</span>
+                </p>
+                <a href="#" class="cta-button" onclick="showPage('contact')">
+                    <span class="lang-content active" data-lang="en">Book Your Table</span>
+                    <span class="lang-content" data-lang="pt">Reserve a Sua Mesa</span>
+                </a>
+            </div>
+        </section>
+
+        <!-- About Preview -->
+        <section class="about-preview">
+            <div class="container">
+                <div class="about-content">
+                    <div class="about-text">
+                        <h3>
+                            <span class="lang-content active" data-lang="en">Our Story</span>
+                            <span class="lang-content" data-lang="pt">A Nossa História</span>
+                        </h3>
+                        <div class="lang-content active" data-lang="en">
+                            <p>Nestled in the shadow of Lisbon's magnificent Cathedral, Restaurante da Sé has been serving authentic Portuguese cuisine for generations. Our commitment to fresh, local ingredients and traditional recipes passed down through families creates an unforgettable dining experience.</p>
+                            <p>Every dish tells a story of Portugal's rich culinary heritage, prepared with passion and served with pride in our elegant, intimate setting.</p>
+                        </div>
+                        <div class="lang-content" data-lang="pt">
+                            <p>Aninhado à sombra da magnífica Catedral de Lisboa, o Restaurante da Sé serve autêntica cozinha portuguesa há gerações. O nosso compromisso com ingredientes frescos e locais e receitas tradicionais transmitidas através de famílias cria uma experiência gastronómica inesquecível.</p>
+                            <p>Cada prato conta uma história do rico património culinário de Portugal, preparado com paixão e servido com orgulho no nosso ambiente elegante e íntimo.</p>
+                        </div>
+                    </div>
+                    <div class="about-image">🏛️</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Signature Dishes -->
+        <section class="signature-dishes">
+            <div class="container">
+                <h2 class="section-title">
+                    <span class="lang-content active" data-lang="en">Signature Dishes</span>
+                    <span class="lang-content" data-lang="pt">Pratos Especiais</span>
+                </h2>
+                <p class="section-subtitle">
+                    <span class="lang-content active" data-lang="en">Discover the flavors that make us unique</span>
+                    <span class="lang-content" data-lang="pt">Descubra os sabores que nos tornam únicos</span>
+                </p>
+                <div class="dishes-grid">
+                    <div class="dish-card">
+                        <div class="dish-image">🐙</div>
+                        <div class="dish-content">
+                            <h3>Polvo à Lagareiro</h3>
+                            <div class="lang-content active" data-lang="en">
+                                <p>Tender octopus with confit potatoes, olive oil, and aromatic herbs. A classic Portuguese dish prepared with our signature touch.</p>
+                            </div>
+                            <div class="lang-content" data-lang="pt">
+                                <p>Polvo tenro com batatas confitadas, azeite e ervas aromáticas. Um prato clássico português preparado com o nosso toque especial.</p>
+                            </div>
+                            <div class="dish-price">€24</div>
+                        </div>
+                    </div>
+                    <div class="dish-card">
+                        <div class="dish-image">🐟</div>
+                        <div class="dish-content">
+                            <h3>Bacalhau à Brás</h3>
+                            <div class="lang-content active" data-lang="en">
+                                <p>Traditional codfish with scrambled eggs, onions, and crispy potatoes. A beloved Portuguese comfort food elevated to perfection.</p>
+                            </div>
+                            <div class="lang-content" data-lang="pt">
+                                <p>Bacalhau tradicional com ovos mexidos, cebolas e batatas crocantes. Um querido prato de conforto português elevado à perfeição.</p>
+                            </div>
+                            <div class="dish-price">€18</div>
+                        </div>
+                    </div>
+                    <div class="dish-card">
+                        <div class="dish-image">🥩</div>
+                        <div class="dish-content">
+                            <h3>Francesinha da Sé</h3>
+                            <div class="lang-content active" data-lang="en">
+                                <p>Our unique take on the famous Porto sandwich, featuring premium meats and our secret sauce recipe.</p>
+                            </div>
+                            <div class="lang-content" data-lang="pt">
+                                <p>A nossa versão única da famosa sandes do Porto, com carnes premium e a nossa receita secreta de molho.</p>
+                            </div>
+                            <div class="dish-price">€16</div>
+                        </div>
+                    </div>
+                    <div class="dish-card">
+                        <div class="dish-image">🍮</div>
+                        <div class="dish-content">
+                            <h3>Pastéis de Nata</h3>
+                            <div class="lang-content active" data-lang="en">
+                                <p>Traditional Portuguese custard tarts with a perfectly caramelized top, served warm with a sprinkle of cinnamon.</p>
+                            </div>
+                            <div class="lang-content" data-lang="pt">
+                                <p>Tradicionais pastéis de nata portugueses com topo perfeitamente caramelizado, servidos quentes com canela.</p>
+                            </div>
+                            <div class="dish-price">€6</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Reviews -->
+        <section class="reviews-section">
+            <div class="container">
+                <h2 class="section-title">
+                    <span class="lang-content active" data-lang="en">What Our Guests Say</span>
+                    <span class="lang-content" data-lang="pt">O Que Dizem os Nossos Clientes</span>
+                </h2>
+                <div class="reviews-grid">
+                    <div class="review-card">
+                        <div class="review-rating">⭐⭐⭐⭐⭐</div>
+                        <div class="lang-content active" data-lang="en">
+                            <p class="review-text">"Exceptional food and service! The octopus was perfectly cooked and the atmosphere is so authentic. Right next to the cathedral - couldn't ask for a better location!"</p>
+                            <p class="review-author">- Sarah M., TripAdvisor</p>
+                        </div>
+                        <div class="lang-content" data-lang="pt">
+                            <p class="review-text">"Comida e serviço excepcionais! O polvo estava perfeitamente cozinhado e a atmosfera é muito autêntica. Mesmo ao lado da catedral - não podia pedir melhor localização!"</p>
+                            <p class="review-author">- Sarah M., TripAdvisor</p>
+                        </div>
+                    </div>
+                    <div class="review-card">
+                        <div class="review-rating">⭐⭐⭐⭐⭐</div>
+                        <div class="lang-content active" data-lang="en">
+                            <p class="review-text">"A hidden gem in Alfama! Traditional Portuguese flavors with modern presentation. The staff was incredibly welcoming and knowledgeable about the menu."</p>
+                            <p class="review-author">- João P., Google Reviews</p>
+                        </div>
+                        <div class="lang-content" data-lang="pt">
+                            <p class="review-text">"Uma joia escondida em Alfama! Sabores portugueses tradicionais com apresentação moderna. A equipa foi incrivelmente acolhedora e conhecedora do menu."</p>
+                            <p class="review-author">- João P., Google Reviews</p>
+                        </div>
+                    </div>
+                    <div class="review-card">
+                        <div class="review-rating">⭐⭐⭐⭐⭐</div>
+                        <div class="lang-content active" data-lang="en">
+                            <p class="review-text">"Best bacalhau à brás I've ever had! The restaurant has such a cozy, elegant feel. Perfect for a romantic dinner or special celebration."</p>
+                            <p class="review-author">- Maria L., Facebook</p>
+                        </div>
+                        <div class="lang-content" data-lang="pt">
+                            <p class="review-text">"O melhor bacalhau à brás que já comi! O restaurante tem um ambiente tão acolhedor e elegante. Perfeito para um jantar romântico ou celebração especial."</p>
+                            <p class="review-author">- Maria L., Facebook</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Menu Page -->
+    <div id="menu" class="page">
+        <section class="section">
+            <div class="container">
+                <h2 class="section-title">
+                    <span class="lang-content active" data-lang="en">Our Menu</span>
+                    <span class="lang-content" data-lang="pt">O Nosso Menu</span>
+                </h2>
+                <p class="section-subtitle">
+                    <span class="lang-content active" data-lang="en">Traditional Portuguese cuisine with a modern touch</span>
+                    <span class="lang-content" data-lang="pt">Cozinha portuguesa tradicional com um toque moderno</span>
+                </p>
+
+                <!-- Starters -->
+                <div class="menu-section">
+                    <h3>
+                        <span class="lang-content active" data-lang="en">Starters / Entradas</span>
+                        <span class="lang-content" data-lang="pt">Entradas</span>
+                    </h3>
+                    <div class="menu-items">
+                        <div class="menu-item">
+                            <div class="menu-item-info">
+                                <h4>Chouriço Assado</h4>
+                                <div class="lang-content active" data-lang="en">
+                                    <p>Grilled Portuguese chorizo with crusty bread and olive oil</p>
+                                </div>
+                                <div class="lang-content" data-lang="pt">
+                                    <p>Chouriço português grelhado com pão crocante e azeite</p>
+                                </div>
+                            </div>
+                            <div class="menu-item-price">€8</div>
+                        </div>
+                        <div class="menu-item">
+                            <div class="menu-item-info">
+                                <h4>Queijos e Enchidos</h4>
+                                <div class="lang-content active" data-lang="en">
+                                    <p>Selection of Portuguese cheeses and cured meats</p>
+                                </div>
+                                <div class="lang-content" data-lang="pt">
+                                    <p>Seleção de queijos portugueses e enchidos curados</p>
+                                </div>
+                            </div>
+                            <div class="menu-item-price">€12</div>
+                        </div>
+                        <div class="menu-item">
+                            <div class="menu-item-info">
+                                <h4>Pataniscas de Bacalhau</h4>
+                                <div class="lang-content active" data-lang="en">
+                                    <p>Traditional codfish fritters with parsley and onion</p>
+                                </div>
+                                <div class="lang-content" data-lang="pt">
+                                    <p>Pataniscas tradicionais de bacalhau com salsa e cebola</p>
+                                </div>
+                            </div>
+                            <div class="menu-item-price">€9</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Main Courses -->
+                <div class="menu-section">
+                    <h3>
+                        <span class="lang-content active" data-lang="en">Main Courses / Pratos Principais</span>
+                        <span class="lang-content" data-lang="pt">Pratos Principais</span>
+                    </h3>
+                    <div class="menu-items">
+                        <div class="menu-item">
+                            <div class="menu-item-info">
+                                <h4>Polvo à Lagareiro</h4>
+                                <div class="lang-content active" data-lang="en">
+                                    <p>Tender octopus with confit potatoes, olive oil, and herbs</p>
+                                </div>
+                                <div class="lang-content" data-lang="pt">
+                                    <p>Polvo tenro com batatas confitadas, azeite e ervas</p>
+                                </div>
+                            </div>
+                            <div class="menu-item-price">€24</div>
+                        </div>
+                        <div class="menu-item">
+                            <div class="menu-item-info">
+                                <h4>Bacalhau à Brás</h4>
+                                <div class="lang-content active" data-lang="en">
+                                    <p>Codfish with scrambled eggs, onions, and crispy potatoes</p>
+                                </div>
+                                <div class="lang-content" data-lang="pt">
+                                    <p>Bacalhau com ovos mexidos, cebolas e batatas palha</p>
+                                </div>
+                            </div>
+                            <div class="menu-item-price">€18</div>
+                        </div>
+                        <div class="menu-item">
+                            <div class="menu-item-info">
+                                <h4>Francesinha da Sé</h4>
+                                <div class="lang-content active" data-lang="en">
+                                    <p>Our signature sandwich with premium meats and secret sauce</p>
+                                </div>
+                                <div class="lang-content" data-lang="pt">
+                                    <p>A nossa sandes especial com carnes premium e molho secreto</p>
+                                </div>
+                            </div>
+                            <div class="menu-item-price">€16</div>
+                        </div>
+                        <div class="menu-item">
+                            <div class="menu-item-info">
+                                <h4>Caldeirada de Peixe</h4>
+                                <div class="lang-content active" data-lang="en">
+                                    <p>Traditional fish stew with mixed seafood and vegetables</p>
+                                </div>
+                                <div class="lang-content" data-lang="pt">
+                                    <p>Caldeirada tradicional com peixe misto e legumes</p>
+                                </div>
+                            </div>
+                            <div class="menu-item-price">€22</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Desserts -->
+                <div class="menu-section">
+                    <h3>
+                        <span class="lang-content active" data-lang="en">Desserts / Sobremesas</span>
+                        <span class="lang-content" data-lang="pt">Sobremesas</span>
+                    </h3>
+                    <div class="menu-items">
+                        <div class="menu-item">
+                            <div class="menu-item-info">
+                                <h4>Pastéis de Nata</h4>
+                                <div class="lang-content active" data-lang="en">
+                                    <p>Traditional Portuguese custard tarts with cinnamon</p>
+                                </div>
+                                <div class="lang-content" data-lang="pt">
+                                    <p>Pastéis de nata tradicionais portugueses com canela</p>
+                                </div>
+                            </div>
+                            <div class="menu-item-price">€6</div>
+                        </div>
+                        <div class="menu-item">
+                            <div class="menu-item-info">
+                                <h4>Pudim Flan</h4>
+                                <div class="lang-content active" data-lang="en">
+                                    <p>Classic Portuguese caramel pudding</p>
+                                </div>
+                                <div class="lang-content" data-lang="pt">
+                                    <p>Pudim flan clássico português</p>
+                                </div>
+                            </div>
+                            <div class="menu-item-price">€5</div>
+                        </div>
+                        <div class="menu-item">
+                            <div class="menu-item-info">
+                                <h4>Mousse de Chocolate</h4>
+                                <div class="lang-content active" data-lang="en">
+                                    <p>Rich chocolate mousse with fresh berries</p>
+                                </div>
+                                <div class="lang-content" data-lang="pt">
+                                    <p>Mousse de chocolate rico com frutos vermelhos frescos</p>
+                                </div>
+                            </div>
+                            <div class="menu-item-price">€7</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Wines -->
+                <div class="menu-section">
+                    <h3>
+                        <span class="lang-content active" data-lang="en">Wines / Vinhos</span>
+                        <span class="lang-content" data-lang="pt">Vinhos</span>
+                    </h3>
+                    <div class="menu-items">
+                        <div class="menu-item">
+                            <div class="menu-item-info">
+                                <h4>Vinho Verde</h4>
+                                <div class="lang-content active" data-lang="en">
+                                    <p>Light, refreshing Portuguese white wine</p>
+                                </div>
+                                <div class="lang-content" data-lang="pt">
+                                    <p>Vinho branco português leve e refrescante</p>
+                                </div>
+                            </div>
+                            <div class="menu-item-price">€18</div>
+                        </div>
+                        <div class="menu-item">
+                            <div class="menu-item-info">
+                                <h4>Douro Tinto</h4>
+                                <div class="lang-content active" data-lang="en">
+                                    <p>Full-bodied red wine from the Douro region</p>
+                                </div>
+                                <div class="lang-content" data-lang="pt">
+                                    <p>Vinho tinto encorpado da região do Douro</p>
+                                </div>
+                            </div>
+                            <div class="menu-item-price">€25</div>
+                        </div>
+                        <div class="menu-item">
+                            <div class="menu-item-info">
+                                <h4>Porto Vintage</h4>
+                                <div class="lang-content active" data-lang="en">
+                                    <p>Premium aged Port wine, perfect with dessert</p>
+                                </div>
+                                <div class="lang-content" data-lang="pt">
+                                    <p>Vinho do Porto vintage premium, perfeito com sobremesa</p>
+                                </div>
+                            </div>
+                            <div class="menu-item-price">€8</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Gallery Page -->
+    <div id="gallery" class="page">
+        <section class="section">
+            <div class="container">
+                <h2 class="section-title">
+                    <span class="lang-content active" data-lang="en">Gallery</span>
+                    <span class="lang-content" data-lang="pt">Galeria</span>
+                </h2>
+                <p class="section-subtitle">
+                    <span class="lang-content active" data-lang="en">A visual journey through our restaurant and cuisine</span>
+                    <span class="lang-content" data-lang="pt">Uma viagem visual pelo nosso restaurante e cozinha</span>
+                </p>
+                <div class="gallery-grid">
+                    <div class="gallery-item" data-caption="Elegant dining room">🍽️</div>
+                    <div class="gallery-item" data-caption="Fresh octopus preparation">🐙</div>
+                    <div class="gallery-item" data-caption="Traditional Portuguese tiles">🎨</div>
+                    <div class="gallery-item" data-caption="Bacalhau à Brás specialty">🐟</div>
+                    <div class="gallery-item" data-caption="Cozy interior atmosphere">🕯️</div>
+                    <div class="gallery-item" data-caption="Fresh pastéis de nata">🍮</div>
+                    <div class="gallery-item" data-caption="Cathedral view from window">🏛️</div>
+                    <div class="gallery-item" data-caption="Wine selection">🍷</div>
+                    <div class="gallery-item" data-caption="Chef preparing dishes">👨‍🍳</div>
+                    <div class="gallery-item" data-caption="Happy customers">😊</div>
+                    <div class="gallery-item" data-caption="Traditional Portuguese ingredients">🌿</div>
+                    <div class="gallery-item" data-caption="Evening ambiance">🌙</div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- About Page -->
+    <div id="about" class="page">
+        <section class="section">
+            <div class="container">
+                <h2 class="section-title">
+                    <span class="lang-content active" data-lang="en">About Us</span>
+                    <span class="lang-content" data-lang="pt">Sobre Nós</span>
+                </h2>
+                <div class="about-content">
+                    <div class="about-text">
+                        <div class="lang-content active" data-lang="en">
+                            <h3>Our Heritage</h3>
+                            <p>Located in the heart of Lisbon's historic Alfama district, Restaurante da Sé has been a cornerstone of Portuguese culinary tradition for over three decades. Our restaurant sits in the shadow of the magnificent Sé de Lisboa, Portugal's oldest cathedral, creating an atmosphere where history and gastronomy unite.</p>
+                            
+                            <h3>Our Philosophy</h3>
+                            <p>We believe in honoring the past while embracing the future. Our kitchen combines time-honored Portuguese recipes passed down through generations with modern culinary techniques and presentation. Every ingredient is carefully selected from local suppliers who share our commitment to quality and authenticity.</p>
+                            
+                            <h3>Fresh, Local Ingredients</h3>
+                            <p>From the fresh seafood caught daily off the Portuguese coast to the aromatic herbs grown in local gardens, we source only the finest ingredients. Our olive oil comes from century-old groves in the Alentejo region, and our wines are carefully selected from Portugal's most prestigious vineyards.</p>
+                            
+                            <h3>A Family Tradition</h3>
+                            <p>Led by Chef Maria Santos, whose family has been cooking traditional Portuguese cuisine for four generations, our team brings passion and expertise to every dish. We treat every guest as family, ensuring that your dining experience is not just a meal, but a journey through Portugal's rich culinary heritage.</p>
+                        </div>
+                        <div class="lang-content" data-lang="pt">
+                            <h3>A Nossa Herança</h3>
+                            <p>Localizado no coração do histórico bairro de Alfama em Lisboa, o Restaurante da Sé tem sido um pilar da tradição culinária portuguesa há mais de três décadas. O nosso restaurante situa-se à sombra da magnífica Sé de Lisboa, a catedral mais antiga de Portugal, criando uma atmosfera onde a história e a gastronomia se unem.</p>
+                            
+                            <h3>A Nossa Filosofia</h3>
+                            <p>Acreditamos em honrar o passado enquanto abraçamos o futuro. A nossa cozinha combina receitas portuguesas tradicionais transmitidas através de gerações com técnicas culinárias modernas e apresentação. Cada ingrediente é cuidadosamente selecionado de fornecedores locais que partilham o nosso compromisso com a qualidade e autenticidade.</p>
+                            
+                            <h3>Ingredientes Frescos e Locais</h3>
+                            <p>Desde o marisco fresco apanhado diariamente ao largo da costa portuguesa até às ervas aromáticas cultivadas em jardins locais, obtemos apenas os melhores ingredientes. O nosso azeite vem de olivais centenários na região do Alentejo, e os nossos vinhos são cuidadosamente selecionados das vinhas mais prestigiadas de Portugal.</p>
+                            
+                            <h3>Uma Tradição Familiar</h3>
+                            <p>Liderada pela Chef Maria Santos, cuja família cozinha cozinha portuguesa tradicional há quatro gerações, a nossa equipa traz paixão e experiência a cada prato. Tratamos cada cliente como família, garantindo que a sua experiência gastronómica não é apenas uma refeição, mas uma viagem através do rico património culinário de Portugal.</p>
+                        </div>
+                    </div>
+                    <div class="about-image">👨‍🍳</div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Contact Page -->
+    <div id="contact" class="page">
+        <section class="section">
+            <div class="container">
+                <h2 class="section-title">
+                    <span class="lang-content active" data-lang="en">Contact & Reservations</span>
+                    <span class="lang-content" data-lang="pt">Contacto e Reservas</span>
+                </h2>
+                <p class="section-subtitle">
+                    <span class="lang-content active" data-lang="en">Book your table for an unforgettable dining experience</span>
+                    <span class="lang-content" data-lang="pt">Reserve a sua mesa para uma experiência gastronómica inesquecível</span>
+                </p>
+                <div class="contact-content">
+                    <div class="reservation-form">
+                        <h3 style="font-family: 'Playfair Display', serif; color: var(--navy-blue); margin-bottom: 25px;">
+                            <span class="lang-content active" data-lang="en">Make a Reservation</span>
+                            <span class="lang-content" data-lang="pt">Fazer uma Reserva</span>
+                        </h3>
+                        <form onsubmit="handleReservation(event)">
+                            <div class="form-group">
+                                <label for="name">
+                                    <span class="lang-content active" data-lang="en">Name / Nome</span>
+                                    <span class="lang-content" data-lang="pt">Nome</span>
+                                </label>
+                                <input type="text" id="name" name="name" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="email">Email</label>
+                                <input type="email" id="email" name="email" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="phone">
+                                    <span class="lang-content active" data-lang="en">Phone / Telefone</span>
+                                    <span class="lang-content" data-lang="pt">Telefone</span>
+                                </label>
+                                <input type="tel" id="phone" name="phone" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="guests">
+                                    <span class="lang-content active" data-lang="en">Number of Guests / Número de Pessoas</span>
+                                    <span class="lang-content" data-lang="pt">Número de Pessoas</span>
+                                </label>
+                                <select id="guests" name="guests" required>
+                                    <option value="">
+                                        <span class="lang-content active" data-lang="en">Select...</span>
+                                        <span class="lang-content" data-lang="pt">Selecionar...</span>
+                                    </option>
+                                    <option value="1">1</option>
+                                    <option value="2">2</option>
+                                    <option value="3">3</option>
+                                    <option value="4">4</option>
+                                    <option value="5">5</option>
+                                    <option value="6">6</option>
+                                    <option value="7">7</option>
+                                    <option value="8">8</option>
+                                    <option value="8+">8+</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="date">
+                                    <span class="lang-content active" data-lang="en">Date / Data</span>
+                                    <span class="lang-content" data-lang="pt">Data</span>
+                                </label>
+                                <input type="date" id="date" name="date" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="time">
+                                    <span class="lang-content active" data-lang="en">Time / Hora</span>
+                                    <span class="lang-content" data-lang="pt">Hora</span>
+                                </label>
+                                <select id="time" name="time" required>
+                                    <option value="">
+                                        <span class="lang-content active" data-lang="en">Select time...</span>
+                                        <span class="lang-content" data-lang="pt">Selecionar hora...</span>
+                                    </option>
+                                    <option value="12:00">12:00</option>
+                                    <option value="12:30">12:30</option>
+                                    <option value="13:00">13:00</option>
+                                    <option value="13:30">13:30</option>
+                                    <option value="14:00">14:00</option>
+                                    <option value="19:00">19:00</option>
+                                    <option value="19:30">19:30</option>
+                                    <option value="20:00">20:00</option>
+                                    <option value="20:30">20:30</option>
+                                    <option value="21:00">21:00</option>
+                                    <option value="21:30">21:30</option>
+                                    <option value="22:00">22:00</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="requests">
+                                    <span class="lang-content active" data-lang="en">Special Requests / Pedidos Especiais</span>
+                                    <span class="lang-content" data-lang="pt">Pedidos Especiais</span>
+                                </label>
+                                <textarea id="requests" name="requests" rows="3" placeholder="Dietary restrictions, celebrations, etc. / Restrições alimentares, celebrações, etc."></textarea>
+                            </div>
+                            <button type="submit" class="cta-button" style="width: 100%;">
+                                <span class="lang-content active" data-lang="en">Make Reservation</span>
+                                <span class="lang-content" data-lang="pt">Fazer Reserva</span>
+                            </button>
+                        </form>
+                    </div>
+                    <div class="contact-info">
+                        <div class="contact-item">
+                            <div class="contact-icon">📍</div>
+                            <div class="contact-details">
+                                <h4>
+                                    <span class="lang-content active" data-lang="en">Address</span>
+                                    <span class="lang-content" data-lang="pt">Morada</span>
+                                </h4>
+                                <p>Rua de São João da Praça 97<br>1100-521 Lisboa, Portugal</p>
+                            </div>
+                        </div>
+                        <div class="contact-item">
+                            <div class="contact-icon">📞</div>
+                            <div class="contact-details">
+                                <h4>
+                                    <span class="lang-content active" data-lang="en">Phone</span>
+                                    <span class="lang-content" data-lang="pt">Telefone</span>
+                                </h4>
+                                <p>+351 21 886 7334</p>
+                            </div>
+                        </div>
+                        <div class="contact-item">
+                            <div class="contact-icon">✉️</div>
+                            <div class="contact-details">
+                                <h4>Email</h4>
+                                <p>info@restaurantedase.pt</p>
+                            </div>
+                        </div>
+                        <div class="contact-item">
+                            <div class="contact-icon">🕒</div>
+                            <div class="contact-details">
+                                <h4>
+                                    <span class="lang-content active" data-lang="en">Opening Hours</span>
+                                    <span class="lang-content" data-lang="pt">Horário de Funcionamento</span>
+                                </h4>
+                                <div class="lang-content active" data-lang="en">
+                                    <p>Tuesday - Sunday<br>12:00 - 15:00 / 19:00 - 23:00<br><em>Closed Monday</em></p>
+                                </div>
+                                <div class="lang-content" data-lang="pt">
+                                    <p>Terça - Domingo<br>12:00 - 15:00 / 19:00 - 23:00<br><em>Fechado à Segunda</em></p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="contact-item">
+                            <div class="contact-icon">🌐</div>
+                            <div class="contact-details">
+                                <h4>
+                                    <span class="lang-content active" data-lang="en">Follow Us</span>
+                                    <span class="lang-content" data-lang="pt">Siga-nos</span>
+                                </h4>
+                                <div class="social-icons">
+                                    <a href="#" class="social-icon">📘</a>
+                                    <a href="#" class="social-icon">🌐</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="map-placeholder">
+                    <div style="text-align: center; color: var(--navy-blue);">
+                        <svg width="60" height="60" viewBox="0 0 24 24" fill="currentColor" style="margin-bottom: 15px;">
+                            <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/>
+                        </svg>
+                        <h4>
+                            <span class="lang-content active" data-lang="en">Interactive Map</span>
+                            <span class="lang-content" data-lang="pt">Mapa Interativo</span>
+                        </h4>
+                        <p>
+                            <span class="lang-content active" data-lang="en">Located next to Lisbon Cathedral</span>
+                            <span class="lang-content" data-lang="pt">Localizado junto à Sé de Lisboa</span>
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Restaurante da Sé</h3>
+                    <div class="lang-content active" data-lang="en">
+                        <p>Experience authentic Portuguese cuisine with a modern touch, right beside the historic Sé de Lisboa.</p>
+                    </div>
+                    <div class="lang-content" data-lang="pt">
+                        <p>Experimente a autêntica cozinha portuguesa com um toque moderno, mesmo ao lado da histórica Sé de Lisboa.</p>
+                    </div>
+                    <div class="social-icons">
+                        <a href="#" class="social-icon">📘</a>
+                        <a href="#" class="social-icon">🌐</a>
+                        <a href="#" class="social-icon">📷</a>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h3>
+                        <span class="lang-content active" data-lang="en">Contact</span>
+                        <span class="lang-content" data-lang="pt">Contacto</span>
+                    </h3>
+                    <p>Rua de São João da Praça 97<br>1100-521 Lisboa, Portugal</p>
+                    <p>+351 21 886 7334</p>
+                    <p>info@restaurantedase.pt</p>
+                </div>
+                <div class="footer-section">
+                    <h3>
+                        <span class="lang-content active" data-lang="en">Hours</span>
+                        <span class="lang-content" data-lang="pt">Horário</span>
+                    </h3>
+                    <div class="lang-content active" data-lang="en">
+                        <p>Tuesday - Sunday<br>12:00 - 15:00<br>19:00 - 23:00</p>
+                        <p><em>Closed Monday</em></p>
+                    </div>
+                    <div class="lang-content" data-lang="pt">
+                        <p>Terça - Domingo<br>12:00 - 15:00<br>19:00 - 23:00</p>
+                        <p><em>Fechado à Segunda</em></p>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 Restaurante da Sé. 
+                    <span class="lang-content active" data-lang="en">All rights reserved.</span>
+                    <span class="lang-content" data-lang="pt">Todos os direitos reservados.</span>
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        let currentLanguage = 'en';
+
+        // Page Navigation
+        function showPage(pageId) {
+            // Hide all pages
+            document.querySelectorAll('.page').forEach(page => {
+                page.classList.remove('active');
+            });
+            
+            // Show selected page
+            document.getElementById(pageId).classList.add('active');
+            
+            // Close mobile menu if open
+            document.getElementById('navMenu').classList.remove('active');
+            
+            // Scroll to top
+            window.scrollTo(0, 0);
+        }
+
+        // Language Switching
+        function switchLanguage(lang) {
+            currentLanguage = lang;
+            
+            // Update language buttons
+            document.querySelectorAll('.lang-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            document.querySelector(`[onclick="switchLanguage('${lang}')"]`).classList.add('active');
+            
+            // Hide all language content
+            document.querySelectorAll('.lang-content').forEach(content => {
+                content.classList.remove('active');
+            });
+            
+            // Show selected language content
+            document.querySelectorAll(`[data-lang="${lang}"]`).forEach(content => {
+                content.classList.add('active');
+            });
+        }
+
+        // Mobile Menu Toggle
+        function toggleMobileMenu() {
+            document.getElementById('navMenu').classList.toggle('active');
+        }
+
+        // Navbar background on scroll
+        window.addEventListener('scroll', function() {
+            const navbar = document.querySelector('.navbar');
+            if (window.scrollY > 100) {
+                navbar.style.background = 'rgba(27, 41, 81, 0.98)';
+            } else {
+                navbar.style.background = 'rgba(27, 41, 81, 0.95)';
+            }
+        });
+
+        // Set minimum date for reservations (today)
+        document.getElementById('date').min = new Date().toISOString().split('T')[0];
+
+        // Handle reservation form submission
+        function handleReservation(event) {
+            event.preventDefault();
+            const formData = new FormData(event.target);
+            const reservation = {
+                name: formData.get('name'),
+                email: formData.get('email'),
+                phone: formData.get('phone'),
+                guests: formData.get('guests'),
+                date: formData.get('date'),
+                time: formData.get('time'),
+                requests: formData.get('requests')
+            };
+            
+            const message = currentLanguage === 'en' 
+                ? `Thank you, ${reservation.name}! Your reservation request for ${reservation.guests} guests on ${reservation.date} at ${reservation.time} has been received. We'll confirm via email shortly.`
+                : `Obrigado, ${reservation.name}! O seu pedido de reserva para ${reservation.guests} pessoas no dia ${reservation.date} às ${reservation.time} foi recebido. Confirmaremos por email em breve.`;
+            
+            alert(message);
+            event.target.reset();
+        }
+
+        // Add animation on scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver(function(entries) {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        // Observe elements for animation
+        document.querySelectorAll('.dish-card, .review-card, .gallery-item, .menu-item').forEach(el => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(30px)';
+            el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+            observer.observe(el);
+        });
+
+        // Close mobile menu when clicking outside
+        document.addEventListener('click', function(e) {
+            const navMenu = document.getElementById('navMenu');
+            const mobileBtn = document.querySelector('.mobile-menu-btn');
+            
+            if (!navMenu.contains(e.target) && !mobileBtn.contains(e.target)) {
+                navMenu.classList.remove('active');
+            }
+        });
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'972cdba6c0a294ce',t:'MTc1NTgwNzkwOS4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
